@@ -1,0 +1,105 @@
+﻿<Window x:Class="RegresionMinCuad.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RegresionMinCuad.WPF"
+        mc:Ignorable="d"
+         Title="Regresión por Mínimos Cuadrados" Height="680" Width="960">
+    <Grid Margin="16">
+        
+        <TabControl>
+            <TabItem Header="Regresión lineal simple">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button x:Name="BtnAddRowSimple" Content="Agregar fila" Click="BtnAddRowSimple_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnLoadExampleSimple" Content="Cargar ejemplo (línea)" Click="BtnLoadExampleSimple_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnClearSimple" Content="Limpiar" Click="BtnClearSimple_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GridSimple" Grid.Row="1" AutoGenerateColumns="True"
+                  CanUserAddRows="True" CanUserDeleteRows="True"
+                  Margin="0,0,0,8" IsReadOnly="False"/>
+
+                    <Button Grid.Row="2" x:Name="BtnCalcSimple" Content="Calcular línea"
+                Click="BtnCalcSimple_Click" Height="32" Width="160"/>
+
+                    <StackPanel Grid.Row="3" Orientation="Vertical" Margin="0,8,0,0">
+                        <TextBlock x:Name="TxtSimpleEq" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtSimpleR2" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 1: Polinomial -->
+            <TabItem Header="Regresión polinomial">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Grado n:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBox x:Name="TxtDegree" Width="60" Text="2" Margin="0,0,16,0"/>
+                        <Button x:Name="BtnAddRowPoly" Content="Agregar fila" Click="BtnAddRowPoly_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnLoadExamplePoly" Content="Cargar ejemplo (línea y parábola)" Click="BtnLoadExamplePoly_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnClearPoly" Content="Limpiar" Click="BtnClearPoly_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GridPoly" Grid.Row="1" AutoGenerateColumns="True"
+                              CanUserAddRows="True" CanUserDeleteRows="True"
+                              Margin="0,0,0,8"
+                              IsReadOnly="False"/>
+
+                    <Button Grid.Row="2" x:Name="BtnCalcPoly" Content="Calcular polinomio"
+                            Click="BtnCalcPoly_Click" Height="32" Width="200"/>
+
+                    <TextBlock Grid.Row="3" x:Name="TxtPolyResult" Margin="0,8,0,0"
+                               FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 2: Lineal Múltiple -->
+            <TabItem Header="Regresión lineal múltiple">
+                <Grid Margin="8">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Número de variables n:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBox x:Name="TxtNVars" Width="60" Text="2" Margin="0,0,16,0"/>
+                        <Button x:Name="BtnBuildRLM" Content="Aplicar n (reconstruir tabla)" Click="BtnBuildRLM_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnAddRowRLM" Content="Agregar fila" Click="BtnAddRowRLM_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnLoadExampleRLM" Content="Cargar ejemplo (x1,x2,y)" Click="BtnLoadExampleRLM_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="BtnClearRLM" Content="Limpiar" Click="BtnClearRLM_Click"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="GridRLM" Grid.Row="1" AutoGenerateColumns="True"
+                              CanUserAddRows="True" CanUserDeleteRows="True"
+                              Margin="0,0,0,8"
+                              IsReadOnly="False"/>
+
+                    <Button Grid.Row="2" x:Name="BtnCalcRLM" Content="Calcular función lineal"
+                            Click="BtnCalcRLM_Click" Height="32" Width="200"/>
+
+                    <TextBlock Grid.Row="3" x:Name="TxtRLMResult" Margin="0,8,0,0"
+                               FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
